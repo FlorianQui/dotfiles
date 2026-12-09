@@ -1,0 +1,55 @@
+layout {
+	default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab_template name="dev_tab" {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        pane split_direction="vertical" {
+            children
+            jj size="25%"
+        }
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    pane_template name="jj" {
+    	pane size="60%" {
+    		command "jjui"
+    		name "jjui"
+    		focus true
+    	}
+
+    	pane name="jj cmd"
+
+    	pane size="30%" {
+    	    name "todos"
+    	    command "jj"
+    	    args "log" "-r" "todos()" "--no-pager" "--no-graph"
+    	}
+    }
+
+	dev_tab name="dotfiles" {
+		pane {
+            pane {
+                name "edit"
+                command "yazi"
+            }
+		    pane size="10%" {
+		        name "switch"
+		        command "just"
+		        args "switch"
+		        start_suspended true
+		    }
+		}
+	}
+}

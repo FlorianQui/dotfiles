@@ -1,0 +1,25 @@
+# jj's part of the starship prompt, merged into packages/shell/starship by
+# jujutsu.nix when starship is enabled. custom.jj shows through $custom in the
+# shared format, right after git_branch.
+
+[git_branch]
+# jj keeps git's HEAD detached, so git_branch only shows in plain git repos
+# and custom.jj below takes over in jj ones
+only_attached = true
+
+# git_status stays on in jj repos: it reads the files on disk, so it shows
+# edits that custom.jj, which skips the working-copy snapshot, hasn't seen yet.
+
+# The jj counterpart of git_branch: the nearest bookmarks, then the working
+# copy's change id and its state (conflict, divergent, empty).
+# One jj call per prompt, run with sh rather than nu, which starts slower.
+# --ignore-working-copy: a prompt must not snapshot (it would write to the op
+# log on every prompt), so "empty" can lag until the next jj command.
+# Outside a jj repo the command fails, prints nothing, and the group is hidden.
+[custom.jj]
+when = true
+shell = ['sh']
+command = '''jj log --ignore-working-copy --no-graph --color never --reversed -r '@ | heads(::@ & bookmarks())' -T 'separate(" ", bookmarks.join(" "), if(current_working_copy, separate(" ", change_id.shortest(4), if(conflict, "conflict"), if(divergent, "divergent"), if(empty, "empty")))) ++ " "' '''
+symbol = "\U000F15C6 " # Nerd Font glyph U+F15C6, escaped so editors keep it
+style = 'bold purple'
+format = '([on](white) [$symbol$output ]($style))'

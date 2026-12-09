@@ -1,0 +1,126 @@
+# blend: terminal ANSI palette, transparent background. In code, bold is kept
+# for comments and a few Rust tokens: mut, &, lifetimes ('a), raw pointer *,
+# unsafe, pub, const, fn, type.
+#
+# pub, const, type, 'a and the pointer * have no scope of their own in Helix's
+# Rust query: packages/lang/rust/highlights.scm, appended to it by rust.nix,
+# gives them one (keyword.pub, keyword.storage.modifier.const,
+# keyword.storage.type.alias, label.lifetime, operator.pointer).
+
+# Syntax ---------------------------------------------------------------------
+
+attribute = "yellow"
+label = "light-magenta"
+special = "light-blue"
+constructor = "light-blue"
+namespace = "light-magenta"
+
+type = "light-yellow"
+"type.enum.variant" = "light-yellow"
+
+constant = "yellow"
+"constant.character.escape" = "light-cyan"
+"constant.numeric" = "yellow"
+
+string = "light-green"
+
+comment = { fg = "light-gray", modifiers = ["bold", "italic"] }
+
+variable = "light-red"
+"variable.other.member" = "light-green"
+
+keyword = "light-magenta"
+
+function = "light-blue"
+
+# Bold
+"keyword.storage.modifier.mut" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.storage.modifier.ref" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.storage.modifier.const" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.special" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.pub" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.function" = { fg = "light-magenta", modifiers = ["bold"] }
+"keyword.storage.type.alias" = { fg = "light-magenta", modifiers = ["bold"] }
+"label.lifetime" = { fg = "light-magenta", modifiers = ["bold"] }
+"operator.pointer" = { modifiers = ["bold"] }
+
+# Markup ---------------------------------------------------------------------
+
+"markup.heading" = { fg = "light-blue", modifiers = ["bold"] }
+"markup.list" = "light-red"
+"markup.bold" = { fg = "light-yellow", modifiers = ["bold"] }
+"markup.italic" = { fg = "light-magenta", modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "yellow", underline = { color = "yellow", style = "line" } }
+"markup.link.text" = "light-red"
+"markup.quote" = "light-cyan"
+"markup.raw" = "green"
+"markup.insert" = "green"
+"markup.normal" = "blue"
+"markup.select" = "magenta"
+
+# Diff -----------------------------------------------------------------------
+
+"diff.plus" = "light-green"
+"diff.minus" = "light-red"
+"diff.delta" = "light-blue"
+"diff.delta.moved" = "blue"
+
+# Diagnostics ----------------------------------------------------------------
+
+debug = "light-gray"
+hint = "light-gray"
+info = "light-blue"
+warning = "light-yellow"
+error = "light-red"
+
+"diagnostic.debug".underline = { color = "light-gray", style = "dashed" }
+"diagnostic.hint".underline = { color = "light-gray", style = "double_line" }
+"diagnostic.info".underline = { color = "light-blue", style = "dotted" }
+"diagnostic.warning".underline = { color = "light-yellow", style = "curl" }
+"diagnostic.error".underline = { color = "light-red", style = "curl" }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+# UI (same as custom) --------------------------------------------------------
+# No bg on ui.background: the terminal background shows through.
+
+"ui.background" = { fg = "white" }
+"ui.background.separator" = "gray"
+"ui.text" = "light-gray"
+"ui.text.focus" = "white"
+"ui.help" = "light-gray"
+"ui.window" = "gray"
+# Docs popups (hover, signature help, completion docs) in bold; the key-hint
+# box (ui.popup.info) stays plain.
+"ui.popup" = { fg = "white", modifiers = ["bold"] }
+"ui.popup.info" = "white"
+"ui.menu" = "white"
+"ui.menu.scroll" = "light-gray"
+"ui.menu.selected" = { modifiers = ["reversed"] }
+
+"ui.cursor" = { fg = "light-gray", modifiers = ["reversed"] }
+"ui.cursor.primary" = { fg = "light-gray", modifiers = ["reversed"] }
+"ui.cursor.match" = { fg = "light-yellow", underline = { color = "light-yellow", style = "line" } }
+
+"ui.selection" = { bg = "gray", modifiers = ["bold"] }
+"ui.highlight" = { bg = "gray", modifiers = ["bold"] }
+
+"ui.gutter" = "gray"
+"ui.linenr" = "light-gray"
+"ui.linenr.selected" = { fg = "white", bg = "light-blue", modifiers = ["bold"] }
+
+"ui.statusline" = "white"
+"ui.statusline.inactive" = "gray"
+"ui.statusline.normal" = { fg = "black", bg = "blue" }
+"ui.statusline.insert" = { fg = "black", bg = "green" }
+"ui.statusline.select" = { fg = "black", bg = "magenta" }
+
+"ui.virtual.ruler" = { bg = "gray" }
+"ui.virtual.wrap" = "gray"
+"ui.virtual.whitespace" = "gray"
+"ui.virtual.indent-guide" = "gray"
+"ui.virtual.inlay-hint" = "light-gray"
+"ui.virtual.inlay-hint.parameter" = "light-gray"
+"ui.virtual.inlay-hint.type" = "light-gray"
+"ui.virtual.jump-label" = { fg = "blue", modifiers = ["bold", "underlined"] }

@@ -1,0 +1,34 @@
+// Shared by every user; users/<name>/zellij/config.kdl, when it exists, is
+// appended to it (see zellij.nix). default_shell is set by nushell.nix.
+//
+// Plugin aliases (tab-bar, status-bar, filepicker…) come from Zellij's own
+// defaults, which this file adds to rather than replaces: only list one here
+// to change it.
+
+// #### THEME ####
+
+simplified_ui true
+theme "ansi"
+
+// Since 0.46 the default is "titles": a title row above each pane, no box.
+pane_frame_style "full"
+
+// Since 0.46 stacked panes show as a list of names with the expanded pane
+// pinned to the bottom: false keeps one title bar per pane, as before.
+stacked_pane_list false
+
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
+
+// #### SESSIONS ####
+// Every terminal window reattaches to the "main" session (see zellij.nu), so
+// Ctrl+q offers to detach by default: quitting would close every tab.
+on_quit "ask_detach"
+
+// #### OTHER ####
+
+scrollback_editor "hx"
+show_startup_tips true

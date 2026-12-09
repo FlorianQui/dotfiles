@@ -1,0 +1,90 @@
+# theme = "base16_terminal"
+# themes/blend.toml: base16_transparent colors, bold from papercolor-light and zenburn
+theme = "blend"
+
+[editor]
+line-number = "relative"
+cursorline = true
+color-modes = true
+auto-save = true
+auto-format = true
+bufferline = "multiple"
+gutters = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
+true-color = true
+end-of-line-diagnostics = "hint"
+
+[editor.soft-wrap]
+enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
+snippets = true
+
+[editor.statusline]
+left = ["mode", "spacer", "spinner", "file-modification-indicator"]
+center = ["separator", "spacer", "file-name", "spacer", "separator"]
+right = [
+  "register",
+  "diagnostics",
+  "selections",
+  "position",
+  "file-encoding",
+  "file-line-ending",
+  "file-type",
+  "spacer",
+  "version-control",
+]
+separator = "🥊"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+[editor.inline-diagnostics]
+cursor-line = "error"
+
+[keys.normal]
+C-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+C-k = [
+  "extend_to_line_bounds",
+  "delete_selection",
+  "move_line_up",
+  "paste_before",
+]
+tab = "move_parent_node_end"
+S-tab = "move_parent_node_start"
+
+[keys.insert]
+S-tab = "move_parent_node_start"
+
+[keys.select]
+tab = "extend_parent_node_end"
+S-tab = "extend_parent_node_start"
+
+
+[keys.normal.")"]
+d = ["goto_next_diag"]
+D = ["goto_last_diag"]
+f = ["goto_next_function"]
+t = ["goto_next_class"]
+c = ["goto_next_comment"]
+T = ["goto_next_test"]
+p = ["goto_next_paragraph"]
+g = ["goto_next_change"]
+G = ["goto_last_change"]
+
+[keys.normal."("]
+d = ["goto_prev_diag"]
+D = ["goto_first_diag"]
+f = ["goto_prev_function"]
+t = ["goto_prev_class"]
+c = ["goto_prev_comment"]
+T = ["goto_prev_test"]
+p = ["goto_prev_paragraph"]
+g = ["goto_prev_change"]
+G = ["goto_first_change"]
